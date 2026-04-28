@@ -1,0 +1,42 @@
+version: "3.9"
+
+services:
+  nexus-erp:
+    container_name: nexus-erp-local
+    build:
+      context: ./nexus-erp
+      dockerfile: deploy/Dockerfile
+    env_file:
+      - ./nexus-erp/.env.local
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_APP_URL=http://localhost:3000
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+
+  saas-admin:
+    container_name: saas-admin-local
+    build:
+      context: ./saas-admin
+      dockerfile: Dockerfile
+    env_file:
+      - ./saas-admin/.env.local
+    environment:
+      - NODE_ENV=production
+    ports:
+      - "3001:3001"
+    restart: unless-stopped
+    depends_on:
+      - nexus-erp
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3001/login"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+

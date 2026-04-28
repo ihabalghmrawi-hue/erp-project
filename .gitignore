@@ -1,0 +1,8 @@
+# Claude Code local settings (machine-specific, never commit)
+.claude/settings.local.json
+
+# Common artifacts
+*.zip
+*.tar.gz
+.env*
+env.download
