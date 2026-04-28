@@ -1,19 +1,23 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 
 export const metadata: Metadata = {
-  title: "BOB ERP — لوحة إدارة SaaS",
+  title: "EzyERP - لوحة إدارة SaaS",
   description: "أداة إدارة الشركات والاشتراكات",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="ar" dir="rtl">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap"
+          rel="stylesheet"
+        />
         <style>{`
           *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-          body { font-family: 'Tajawal', sans-serif; background: #F1F5F9; color: #1E293B; -webkit-font-smoothing: antialiased; }
+          body { font-family: 'Tajawal', sans-serif; background: #F4EFE8; color: #1F1A14; -webkit-font-smoothing: antialiased; }
           input, select, textarea, button { font-family: inherit; }
           a { color: inherit; text-decoration: none; }
           @keyframes spin { to { transform: rotate(360deg); } }

@@ -1,11 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { SaaSDB } from "../saasDB";
 import { TenantDB } from "../tenantDB";
 import { PLANS, PlanId, Company } from "../types";
 import { User } from "@/lib/db/database";
-import { C, S } from "@/lib/engine/design";
 
 interface Props {
   onRegistered: (company: Company, user: User, token?: string) => void;
@@ -38,7 +37,6 @@ export function CompanyRegister({ onRegistered, onBack }: Props) {
 
     setLoading(true);
     setError("");
-
     try {
       const res = await fetch("/api/register", {
         method: "POST",
@@ -62,7 +60,6 @@ export function CompanyRegister({ onRegistered, onBack }: Props) {
 
       const { company, user, tenantData, token } = data;
       const localSaaS = SaaSDB.get();
-
       if (!localSaaS.companies.some((item) => item.id === company.id)) {
         localSaaS.companies.push(company);
         SaaSDB.save();
@@ -76,290 +73,233 @@ export function CompanyRegister({ onRegistered, onBack }: Props) {
 
       onRegistered(company, user, token);
     } catch {
-      setError("حدث خطأ في الاتصال بالخادم، حاول مجدداً");
+      setError("تعذر الاتصال بالخادم، حاول مجددًا");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        background:
-          "radial-gradient(circle at top right, rgba(37,99,235,0.12), transparent 26%), linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 55%, #F8FAFC 100%)",
-        overflowY: "auto",
-        direction: "rtl",
-        padding: "32px 16px 48px",
-      }}
-    >
-      <div style={{ maxWidth: 920, margin: "0 auto" }}>
-        <div style={{ textAlign: "center", marginBottom: 24 }}>
-          <div
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              justifyContent: "center",
-              width: 64,
-              height: 64,
-              borderRadius: 18,
-              marginBottom: 12,
-              background: "linear-gradient(135deg, #0F172A 0%, #2563EB 100%)",
-              boxShadow: "0 18px 40px rgba(37,99,235,0.18)",
-              color: "#fff",
-              fontSize: 30,
-            }}
-          >
-            ◫
-          </div>
-          <div style={{ fontSize: 28, fontWeight: 900, color: "#0F172A" }}>
-            Nexus ERP Cloud
-          </div>
-          <div
-            style={{
-              fontSize: 13,
-              color: C.textMuted,
-              marginTop: 6,
-              lineHeight: 1.7,
-              maxWidth: 560,
-              marginInline: "auto",
-            }}
-          >
-            مساحة تشغيل واحدة تجمع الاشتراك السحابي مع النظام المحاسبي والمخزون
-            والمبيعات في تجربة أقرب للأنظمة المؤسسية الحديثة.
+    <div style={pageStyle}>
+      <div style={shellStyle}>
+        <div style={heroStyle}>
+          <div style={gridOverlayStyle} />
+          <div style={glowStyle} />
+          <div style={{ position: "relative", zIndex: 2 }}>
+            <div style={{ width: 46, height: 46, borderRadius: 12, background: "linear-gradient(135deg, #0f6e56, #e87b00)", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, marginBottom: 14 }}>E</div>
+            <h1 style={{ fontSize: 32, lineHeight: 1.3, color: "#fff", marginBottom: 12 }}>ابدأ شركتك على EzyERP</h1>
+            <p style={{ fontSize: 14, color: "rgba(255,255,255,0.68)", lineHeight: 1.9, maxWidth: 480 }}>
+              أنشئ بيئة ERP سحابية متكاملة للمحاسبة، المبيعات، والمخزون خلال دقائق، مع تجربة قريبة من أنظمة المؤسسات الحديثة.
+            </p>
           </div>
         </div>
 
-        <div style={{ display: "flex", justifyContent: "center", gap: 8, marginBottom: 28 }}>
-          {[1, 2].map((s) => (
-            <div key={s} style={{ display: "flex", alignItems: "center", gap: 6 }}>
-              <div
-                style={{
-                  width: 28,
-                  height: 28,
-                  borderRadius: "50%",
-                  background: step >= s ? C.accent : C.border,
-                  color: step >= s ? "#fff" : C.textMuted,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontSize: 13,
-                  fontWeight: 700,
-                }}
-              >
-                {s}
+        <div style={formPanelStyle}>
+          <div style={{ display: "flex", justifyContent: "center", gap: 8, marginBottom: 22 }}>
+            {[1, 2].map((s) => (
+              <div key={s} style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                <div style={{ width: 28, height: 28, borderRadius: "50%", background: step >= s ? "#e87b00" : "#3a3020", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13, fontWeight: 700 }}>
+                  {s}
+                </div>
+                <span style={{ fontSize: 12, color: step >= s ? "#f0e8d8" : "#8a7e6e" }}>
+                  {s === 1 ? "اختيار الخطة" : "بيانات الشركة"}
+                </span>
               </div>
-              <span style={{ fontSize: 12, color: step >= s ? C.accent : C.textMuted }}>
-                {s === 1 ? "اختر الخطة" : "بيانات الشركة"}
-              </span>
-              {s < 2 && <span style={{ color: C.border, fontSize: 18 }}>‹</span>}
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
 
-        {step === 1 && (
-          <div>
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-                gap: 16,
-                marginBottom: 24,
-              }}
-            >
-              {Object.values(PLANS).map((plan) => (
-                <div
-                  key={plan.id}
-                  onClick={() => setSelectedPlan(plan.id)}
-                  style={{
-                    background:
-                      "linear-gradient(180deg, rgba(255,255,255,0.98), rgba(248,250,252,0.98))",
-                    borderRadius: 18,
-                    padding: 24,
-                    cursor: "pointer",
-                    border: `2px solid ${selectedPlan === plan.id ? C.accent : C.border}`,
-                    boxShadow:
-                      selectedPlan === plan.id
-                        ? "0 24px 44px rgba(37,99,235,0.16)"
-                        : "0 12px 30px rgba(15,23,42,0.06)",
-                    transition: "all 0.15s",
-                    position: "relative",
-                    overflow: "hidden",
-                  }}
-                >
-                  <div
-                    style={{
-                      position: "absolute",
-                      insetInlineStart: 0,
-                      insetInlineEnd: 0,
-                      top: 0,
-                      height: 4,
-                      background:
-                        selectedPlan === plan.id
-                          ? "linear-gradient(90deg, #2563EB, #0F172A)"
-                          : "transparent",
-                    }}
-                  />
-                  <div
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "flex-start",
-                      marginBottom: 12,
-                    }}
-                  >
-                    <div style={{ fontWeight: 800, fontSize: 16, color: C.text }}>
-                      {plan.nameAr}
-                    </div>
-                    {plan.id === "trial" && (
-                      <span
-                        style={{
-                          background: C.warningLight,
-                          color: C.warning,
-                          fontSize: 11,
-                          fontWeight: 700,
-                          padding: "2px 8px",
-                          borderRadius: 20,
-                        }}
-                      >
-                        مجاني
-                      </span>
-                    )}
-                    {plan.id === "pro" && (
-                      <span
-                        style={{
-                          background: C.purpleLight,
-                          color: C.purple,
-                          fontSize: 11,
-                          fontWeight: 700,
-                          padding: "2px 8px",
-                          borderRadius: 20,
-                        }}
-                      >
-                        الأكثر شيوعاً
-                      </span>
-                    )}
-                  </div>
-                  <div style={{ fontSize: 24, fontWeight: 900, color: C.accent, marginBottom: 4 }}>
-                    {plan.priceMonthly === 0 ? "مجاني" : `${plan.priceMonthly} ريال`}
-                    {plan.priceMonthly > 0 && (
-                      <span style={{ fontSize: 12, fontWeight: 400, color: C.textMuted }}>
-                        /شهر
-                      </span>
-                    )}
-                  </div>
-                  <div style={{ fontSize: 11, color: C.textMuted, marginBottom: 14 }}>
-                    {plan.limits.users === -1
-                      ? "مستخدمون غير محدودون"
-                      : `حتى ${plan.limits.users} مستخدمين`}{" "}
-                    ·{" "}
-                    {plan.limits.invoicesPerMonth === -1
-                      ? "فواتير غير محدودة"
-                      : `${plan.limits.invoicesPerMonth} فاتورة/شهر`}
-                  </div>
-                  <div style={{ display: "grid", gap: 6 }}>
-                    {plan.features.slice(0, 3).map((feature) => (
-                      <div key={feature} style={{ fontSize: 12, color: C.textSec }}>
-                        ✓ {feature}
+          {step === 1 && (
+            <>
+              <h2 style={{ fontSize: 22, color: "#f0e8d8", marginBottom: 6 }}>اختر خطة الاشتراك</h2>
+              <p style={{ fontSize: 13, color: "#6a6050", marginBottom: 16 }}>يمكنك الترقية أو التعديل لاحقًا من لوحة الإدارة.</p>
+
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 18 }}>
+                {Object.values(PLANS).map((plan) => {
+                  const active = selectedPlan === plan.id;
+                  return (
+                    <button
+                      key={plan.id}
+                      onClick={() => setSelectedPlan(plan.id)}
+                      style={{
+                        textAlign: "right",
+                        borderRadius: 14,
+                        padding: 14,
+                        border: `1px solid ${active ? "#e87b00" : "#3a3020"}`,
+                        background: active ? "linear-gradient(135deg, rgba(15,110,86,0.2), rgba(232,123,0,0.12))" : "#1a130d",
+                        color: "#f0e8d8",
+                        cursor: "pointer",
+                      }}
+                    >
+                      <div style={{ fontWeight: 800, fontSize: 14, marginBottom: 6 }}>{plan.nameAr}</div>
+                      <div style={{ fontSize: 18, fontWeight: 900, color: "#e87b00", marginBottom: 4 }}>
+                        {plan.priceMonthly === 0 ? "مجاني" : `${plan.priceMonthly} ريال`}
                       </div>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div style={{ display: "flex", justifyContent: "space-between" }}>
-              <button style={{ ...S.btn("outline") }} onClick={onBack}>
-                ← رجوع
-              </button>
-              <button
-                style={{ ...S.btn("primary"), border: "none", padding: "10px 32px" }}
-                onClick={() => setStep(2)}
-              >
-                متابعة ←
-              </button>
-            </div>
-          </div>
-        )}
-
-        {step === 2 && (
-          <div
-            style={{
-              background:
-                "linear-gradient(180deg, rgba(255,255,255,0.98), rgba(248,250,252,0.98))",
-              borderRadius: 20,
-              padding: 36,
-              boxShadow: "0 24px 48px rgba(15,23,42,0.08)",
-              border: `1px solid ${C.border}`,
-            }}
-          >
-            <div style={{ fontSize: 16, fontWeight: 800, marginBottom: 24, color: C.text }}>
-              بيانات الشركة والمدير
-            </div>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
-              {[
-                { key: "companyName", label: "اسم الشركة *", type: "text" },
-                { key: "country", label: "الدولة *", type: "text" },
-                { key: "ownerName", label: "اسم المسؤول *", type: "text" },
-                { key: "phone", label: "رقم الهاتف", type: "tel" },
-                { key: "email", label: "البريد الإلكتروني *", type: "email" },
-                { key: "password", label: "كلمة المرور *", type: "password" },
-              ].map((field) => (
-                <div key={field.key} style={S.formGroup}>
-                  <label style={S.label}>{field.label}</label>
-                  <input
-                    style={S.input}
-                    type={field.type}
-                    value={(form as Record<string, string>)[field.key]}
-                    onChange={(e) =>
-                      setForm({ ...form, [field.key]: e.target.value })
-                    }
-                    placeholder={field.label.replace(" *", "")}
-                  />
-                </div>
-              ))}
-            </div>
-
-            {error && (
-              <div style={{ color: C.danger, fontSize: 12, marginBottom: 12, textAlign: "center" }}>
-                {error}
+                      <div style={{ fontSize: 11, color: "#a09080" }}>
+                        {plan.limits.users === -1 ? "مستخدمون غير محدودين" : `حتى ${plan.limits.users} مستخدمين`}
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
-            )}
 
-            <div
-              style={{
-                background: "linear-gradient(135deg, #ECFDF5, #F0FDF4)",
-                borderRadius: 12,
-                padding: 14,
-                marginBottom: 20,
-                fontSize: 12,
-                color: C.success,
-                border: "1px solid rgba(5,150,105,0.18)",
-              }}
-            >
-              ✓ بعد الإكمال سيتم إنشاء الشركة وتسجيل دخول المدير مباشرة مع فترة
-              تجريبية لمدة 14 يوم دون الحاجة إلى بطاقة ائتمانية.
-            </div>
+              <div style={{ display: "flex", justifyContent: "space-between", gap: 10 }}>
+                <button style={ghostBtnStyle} onClick={onBack}>رجوع</button>
+                <button style={primaryBtnStyle} onClick={() => setStep(2)}>متابعة</button>
+              </div>
+            </>
+          )}
 
-            <div style={{ display: "flex", justifyContent: "space-between" }}>
-              <button style={{ ...S.btn("outline") }} onClick={() => setStep(1)}>
-                ← رجوع
-              </button>
-              <button
-                style={{
-                  ...S.btn("primary"),
-                  border: "none",
-                  padding: "10px 32px",
-                  opacity: loading ? 0.7 : 1,
-                }}
-                onClick={handleRegister}
-                disabled={loading}
-              >
-                {loading ? "جارٍ الإنشاء..." : "إنشاء الحساب والبدء →"}
-              </button>
-            </div>
-          </div>
-        )}
+          {step === 2 && (
+            <>
+              <h2 style={{ fontSize: 22, color: "#f0e8d8", marginBottom: 6 }}>بيانات الشركة والمدير</h2>
+              <p style={{ fontSize: 13, color: "#6a6050", marginBottom: 16 }}>أدخل بياناتك الأساسية لإتمام إنشاء الحساب.</p>
+
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+                {[
+                  { key: "companyName", label: "اسم الشركة *", type: "text" },
+                  { key: "country", label: "الدولة *", type: "text" },
+                  { key: "ownerName", label: "اسم المسؤول *", type: "text" },
+                  { key: "phone", label: "رقم الهاتف", type: "tel" },
+                  { key: "email", label: "البريد الإلكتروني *", type: "email" },
+                  { key: "password", label: "كلمة المرور *", type: "password" },
+                ].map((field) => (
+                  <div key={field.key}>
+                    <label style={labelStyle}>{field.label}</label>
+                    <input
+                      style={inputStyle}
+                      type={field.type}
+                      value={(form as Record<string, string>)[field.key]}
+                      onChange={(e) => setForm({ ...form, [field.key]: e.target.value })}
+                      placeholder={field.label.replace(" *", "")}
+                    />
+                  </div>
+                ))}
+              </div>
+
+              {error && <div style={errorStyle}>{error}</div>}
+
+              <div style={{ marginTop: 14, marginBottom: 16, background: "rgba(15,110,86,0.16)", border: "1px solid rgba(77,217,168,0.35)", borderRadius: 10, padding: 12, fontSize: 12, color: "#9ef5d3", lineHeight: 1.7 }}>
+                سيتم إنشاء حساب الشركة وتسجيل دخول المدير مباشرة مع فترة تجريبية أولية.
+              </div>
+
+              <div style={{ display: "flex", justifyContent: "space-between", gap: 10 }}>
+                <button style={ghostBtnStyle} onClick={() => setStep(1)}>رجوع</button>
+                <button style={{ ...primaryBtnStyle, opacity: loading ? 0.7 : 1 }} onClick={handleRegister} disabled={loading}>
+                  {loading ? "جارٍ الإنشاء..." : "إنشاء الحساب والبدء"}
+                </button>
+              </div>
+            </>
+          )}
+        </div>
       </div>
     </div>
   );
 }
+
+const pageStyle: CSSProperties = {
+  minHeight: "100vh",
+  background: "#130f09",
+  direction: "rtl",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  padding: 16,
+};
+
+const shellStyle: CSSProperties = {
+  width: "100%",
+  maxWidth: 1160,
+  display: "grid",
+  gridTemplateColumns: "minmax(320px,1fr) minmax(440px,580px)",
+  borderRadius: 18,
+  overflow: "hidden",
+  boxShadow: "0 22px 70px rgba(0,0,0,0.35)",
+  minHeight: 660,
+};
+
+const heroStyle: CSSProperties = {
+  position: "relative",
+  padding: "2rem",
+  background: "linear-gradient(145deg, #0d4a42 0%, #0a3a32 50%, #062820 100%)",
+  display: "flex",
+  alignItems: "center",
+};
+
+const gridOverlayStyle: CSSProperties = {
+  position: "absolute",
+  inset: 0,
+  backgroundImage:
+    "linear-gradient(rgba(255,255,255,0.028) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.028) 1px, transparent 1px)",
+  backgroundSize: "36px 36px",
+};
+
+const glowStyle: CSSProperties = {
+  position: "absolute",
+  top: "35%",
+  left: "50%",
+  transform: "translate(-50%,-50%)",
+  width: 340,
+  height: 340,
+  background: "radial-gradient(circle, rgba(14,160,120,0.14) 0%, transparent 70%)",
+};
+
+const formPanelStyle: CSSProperties = {
+  background: "#130f09",
+  padding: "2rem",
+  display: "flex",
+  flexDirection: "column",
+  justifyContent: "center",
+};
+
+const labelStyle: CSSProperties = {
+  fontSize: 12,
+  fontWeight: 600,
+  marginBottom: 7,
+  display: "block",
+  color: "#c8bfb0",
+};
+
+const inputStyle: CSSProperties = {
+  width: "100%",
+  borderRadius: 10,
+  padding: "11px 14px",
+  fontSize: 14,
+  outline: "none",
+  background: "#1e1610",
+  border: "1px solid #3a3020",
+  color: "#f0e8d8",
+};
+
+const primaryBtnStyle: CSSProperties = {
+  padding: "10px 20px",
+  borderRadius: 10,
+  border: "none",
+  cursor: "pointer",
+  fontSize: 14,
+  fontWeight: 700,
+  background: "linear-gradient(135deg, #0f6e56, #e87b00)",
+  color: "#fff",
+};
+
+const ghostBtnStyle: CSSProperties = {
+  padding: "10px 20px",
+  borderRadius: 10,
+  border: "1px solid #3a3020",
+  cursor: "pointer",
+  fontSize: 14,
+  fontWeight: 700,
+  background: "transparent",
+  color: "#c8bfb0",
+};
+
+const errorStyle: CSSProperties = {
+  background: "#FEF2F2",
+  border: "1px solid #FECACA",
+  borderRadius: 8,
+  padding: "9px 12px",
+  color: "#DC2626",
+  fontSize: 12.5,
+  marginTop: 12,
+  textAlign: "center",
+  lineHeight: 1.5,
+};

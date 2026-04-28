@@ -37,15 +37,15 @@ export function SuperAdminPanel({ admin, onLogout, addToast }: Props) {
   return (
     <div style={{ minHeight: "100vh", display: "flex", direction: "rtl", fontFamily: "'Tajawal', sans-serif" }}>
       {/* Sidebar */}
-      <div style={{ width: 220, background: "#0A1628", display: "flex", flexDirection: "column", flexShrink: 0, position: "sticky", top: 0, height: "100vh" }}>
+      <div style={{ width: 220, background: "linear-gradient(180deg,#0F251F,#0B1B17)", display: "flex", flexDirection: "column", flexShrink: 0, position: "sticky", top: 0, height: "100vh" }}>
         <div style={{ padding: "20px 16px", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
           <div style={{ fontSize: 14, fontWeight: 800, color: "#fff" }}>🛡️ BOB ERP Admin</div>
-          <div style={{ fontSize: 10, color: "rgba(255,255,255,0.4)", marginTop: 3 }}>Super Admin Panel</div>
+          <div style={{ fontSize: 10, color: "rgba(255,255,255,0.5)", marginTop: 3 }}>Control Center</div>
         </div>
         <nav style={{ flex: 1, padding: "12px 8px" }}>
           {NAV.map(n => (
             <div key={n.id} onClick={() => setPage(n.id)}
-              style={{ display: "flex", alignItems: "center", gap: 9, padding: "9px 12px", borderRadius: 7, cursor: "pointer", marginBottom: 2, fontSize: 13, fontWeight: page === n.id ? 700 : 400, color: page === n.id ? "#fff" : "rgba(200,214,229,0.8)", background: page === n.id ? "#1A2744" : "transparent", borderRight: page === n.id ? "3px solid #5DADE2" : "3px solid transparent" }}>
+              style={{ display: "flex", alignItems: "center", gap: 9, padding: "9px 12px", borderRadius: 7, cursor: "pointer", marginBottom: 2, fontSize: 13, fontWeight: page === n.id ? 700 : 400, color: page === n.id ? "#fff" : "rgba(200,214,229,0.8)", background: page === n.id ? "rgba(232,123,0,0.22)" : "transparent", borderRight: page === n.id ? "3px solid #E87B00" : "3px solid transparent" }}>
               <span>{n.icon}</span><span>{n.label}</span>
             </div>
           ))}

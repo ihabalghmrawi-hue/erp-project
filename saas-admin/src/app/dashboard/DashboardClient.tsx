@@ -6,14 +6,14 @@ import { Company, PLANS, PlanId, CURRENCIES, Currency, Invoice, ActivityLog } fr
 
 // ── Design tokens ─────────────────────────────────────────────
 const C = {
-  bg: "#F1F5F9", surface: "#FFFFFF", border: "#E2E8F0",
-  sidebar: "#0F172A", sidebarHover: "rgba(255,255,255,0.07)",
-  accent: "#1D4ED8", accentLight: "#DBEAFE", accentMid: "#2563EB",
+  bg: "#F4EFE8", surface: "#FFFFFF", border: "#E6DED2",
+  sidebar: "#0F251F", sidebarHover: "rgba(255,255,255,0.09)",
+  accent: "#0F6E56", accentLight: "#D9F3EA", accentMid: "#16906F",
   success: "#059669", successLight: "#D1FAE5",
-  warning: "#D97706", warningLight: "#FEF3C7",
+  warning: "#E87B00", warningLight: "#FFF2DE",
   danger: "#DC2626", dangerLight: "#FEF2F2",
   purple: "#7C3AED", purpleLight: "#EDE9FE",
-  text: "#0F172A", textSec: "#475569", textMuted: "#94A3B8",
+  text: "#1F1A14", textSec: "#4D4337", textMuted: "#8A7E6E",
 };
 
 type Tab = "overview" | "companies" | "new_company" | "invoices" | "activity" | "trash" | "profile" | "reset_admin";
@@ -100,7 +100,7 @@ function Select({ label, children, ...props }: { label: string } & React.SelectH
 }
 
 function Btn({ children, variant = "primary", size = "md", ...props }: { variant?: "primary"|"danger"|"ghost"|"success"|"warning"; size?: "sm"|"md" } & React.ButtonHTMLAttributes<HTMLButtonElement>) {
-  const bg = variant === "primary" ? `linear-gradient(135deg,${C.accent},${C.purple})` : variant === "danger" ? C.danger : variant === "success" ? C.success : variant === "warning" ? C.warning : "transparent";
+  const bg = variant === "primary" ? "linear-gradient(135deg,#0f6e56,#e87b00)" : variant === "danger" ? C.danger : variant === "success" ? C.success : variant === "warning" ? C.warning : "transparent";
   const color = variant === "ghost" ? C.textSec : "#fff";
   const border = variant === "ghost" ? `1.5px solid ${C.border}` : "none";
   return (
@@ -749,9 +749,9 @@ export function DashboardClient({ adminName, adminEmail }: { adminName: string; 
   return (
     <div style={{ display: "flex", minHeight: "100vh", background: C.bg, direction: "rtl" }}>
       {/* Sidebar */}
-      <div style={{ width: 220, background: C.sidebar, display: "flex", flexDirection: "column", flexShrink: 0 }}>
+      <div style={{ width: 220, background: "linear-gradient(180deg,#0F251F,#0B1B17)", display: "flex", flexDirection: "column", flexShrink: 0 }}>
         <div style={{ padding: "24px 20px 16px" }}>
-          <div style={{ fontSize: 15, fontWeight: 900, color: "#fff", marginBottom: 2 }}>BOB SaaS</div>
+          <div style={{ fontSize: 15, fontWeight: 900, color: "#fff", marginBottom: 2 }}>EzyERP SaaS</div>
           <div style={{ fontSize: 11, color: "rgba(255,255,255,0.4)" }}>لوحة إدارة النظام</div>
         </div>
         <div style={{ flex: 1, padding: "8px 10px" }}>
@@ -759,7 +759,7 @@ export function DashboardClient({ adminName, adminEmail }: { adminName: string; 
             <button key={n.id} onClick={() => setTab(n.id)} style={{
               width: "100%", display: "flex", alignItems: "center", gap: 10,
               padding: "10px 12px", borderRadius: 8, border: "none", cursor: "pointer", marginBottom: 2,
-              background: tab === n.id ? "rgba(255,255,255,0.12)" : "transparent",
+              background: tab === n.id ? "rgba(232,123,0,0.22)" : "transparent",
               color: tab === n.id ? "#fff" : "rgba(255,255,255,0.55)", fontSize: 13, fontWeight: tab === n.id ? 700 : 400,
             }}>
               <span>{n.icon}</span> {n.label}
